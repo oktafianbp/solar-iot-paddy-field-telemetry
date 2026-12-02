@@ -1,0 +1,2 @@
+Rata2 R: 224.10, G: 234.55, B: 240.02, Klasifikasi: Tanah Sangat Subur, Moisture: 47%
+Rata2 R: 28.30, G: 42.10, B: 41.05, Klasifikasi: Tanah Kurang Subur, Moisture: 46%
