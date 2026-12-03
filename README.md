@@ -1,58 +1,52 @@
-# Solar-Powered Industrial IoT Field Telemetry Pole with Edge ML
+# Solar-Powered 4G LTE/NB-IoT Paddy Field Telemetry & Edge Naive Bayes
 
-Off-grid solar-powered remote sensing station combining **4G LTE / NB-IoT cellular telemetry (`SIM7000E`)**, multi-sensor soil and atmospheric acquisition, and **on-device Gaussian Naive Bayes inference** for automated field-condition classification. Verified in live agricultural field trials with **93.34% classification accuracy** and published in a peer-reviewed engineering journal (*JUPAMU*, 2025).
+[![Solar IoT Thesis & Naive Bayes CI](https://github.com/oktafianbp/solar-iot-paddy-field-telemetry/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/solar-iot-paddy-field-telemetry/actions/workflows/ci.yml)
+[![Interactive NB Explorer](https://img.shields.io/badge/Live_Classifier_Lab-oktafianbp.github.io-9A3412)](https://oktafianbp.github.io/#sim-naive-bayes)
 
-## Problem Statement
+Undergraduate Thesis (Bachelor of Electrical Engineering, **Final Grade A**, Universitas Islam Indonesia, defended **July 2025**, [UII DSpace Open Access](https://dspace.uii.ac.id/handle/123456789/58423)). Combines off-grid Solar PV power (`21.41 V` solar peak, `~2.8-day` battery autonomy), **SIM7000E 4G LTE / NB-IoT cellular uplink**, multi-sensor moisture/RGB acquisition (`FC-28`, `TCS3200`), and **on-device Gaussian Naive Bayes inference** validated in live paddy-field trials at **93.34% soil moisture accuracy** (`6.66%` mean error vs calibrated meter, `n = 50`).
 
-Remote agricultural and environmental monitoring sites lack reliable utility power and local Wi-Fi infrastructure. Transmitting raw continuous sensor streams over cellular networks drains off-grid batteries and increases data costs. Executing lightweight statistical classification directly on the microcontroller reduces transmission overhead while preserving actionable field alerts.
+* **Try the Exact Firmware Classifier Online:** [Interactive Gaussian Naive Bayes Soil Fertility Lab](https://oktafianbp.github.io/#sim-naive-bayes)
 
-## System Architecture
+---
 
-```text
-[20 Wp Solar PV] -> [MPPT/PWM Charger] -> [12 V LiFePO4 Battery] -> [Buck Regulators]
-                                                                            |
-[Soil Moisture (FC-28)] --->                                                v
-[RGB Soil Color (TCS3200)] -> [Arduino Controller + On-Device Gaussian Naive Bayes]
-[Temp/Humidity/Ambient] --->                                                |
-                                                                [SIM7000E 4G LTE / NB-IoT]
-                                                                            |
-                                                                [Cloud Telemetry & Field Log]
-```
+## 1. Hardware Schematic, 3D Enclosure CAD & Field Deployment
 
-## Hardware & Engineering Specifications
+| Full Circuit Diagram | 3D Structural Enclosure (2.2 m Pole) | Live Blynk Cloud Telemetry | SIM7000E SMS Alert Push |
+| :---: | :---: | :---: | :---: |
+| ![Circuit Diagram](docs/images/fig01_circuit_diagram.jpg) | ![3D CAD Enclosure](docs/images/fig02_enclosure_3d_design.jpg) | ![Blynk Dashboard Test](docs/images/fig04_blynk_live_test_1.jpg) | ![SMS Alert Push](docs/images/fig06_sms_alert_screenshot.jpg) |
 
-| Subsystem | Specification | Engineering Role |
+---
+
+## 2. System Specifications & Calibrated Gaussian Model
+
+| Subsystem | Specification | Verified Field Result |
 | :--- | :--- | :--- |
-| **Power Architecture** | Off-grid Solar PV + LiFePO4 battery sizing | Continuous autonomous operation without grid mains |
-| **Cellular Telemetry** | SIMCom `SIM7000E` (4G LTE Cat-M1 / NB-IoT / GNSS) | Long-range low-power telemetry uplink |
-| **Soil Sensing** | `FC-28` capacitive/resistive probe + `TCS3200` RGB color sensor | Moisture grading and surface soil condition profiling |
-| **Edge Intelligence** | On-device Gaussian Naive Bayes classifier | Local multi-class field state inference prior to uplink |
-| **Field Validation** | Live paddy-field benchmark dataset | **93.34%** field classification accuracy |
+| **Off-Grid Power** | 20 Wp Solar PV + PWM SCC + SLA Battery + Dual Buck (`5 V / 3.7 V`) | `21.41 V` solar peak, `~2.8-day` autonomy without grid mains (`Rp 2,302,000` on-budget) |
+| **Cellular Telemetry** | SIMCom `SIM7000E` (`4G LTE Cat-M1 / NB-IoT`) | Live Blynk dashboard + threshold-change SMS push alerts |
+| **Soil Sensing** | `FC-28` probe + `TCS3200` RGB color sensor (`20%` scaling) | **93.34% field accuracy** (`n = 50` vs calibrated reference meter) |
+| **Edge Classifier** | Gaussian Naive Bayes (`subur` vs `kurangSubur` RGB Gaussians) | Test 1 (`RGB 224.1, 234.6, 240.0`, `47%`) -> `Tanah Sangat Subur`; Test 2 (`RGB 28.3, 42.1, 41.1`, `46%`) -> `Tanah Kurang Subur` |
 
-## Repository Layout
+---
+
+## 3. Repository Layout & Verification
 
 ```text
 solar-iot-paddy-field-telemetry/
-├── firmware/
-│   └── paddy_field_monitor.ino    # Microcontroller acquisition, edge Naive Bayes & SIM7000E uplink
-├── data/
-│   └── sample_data.txt            # Calibration and field validation log excerpt
-├── docs/                          # Field hardware & architecture documentation
-├── .gitignore
-├── LICENSE
+├── .github/workflows/ci.yml
+├── analysis/gaussian_naive_bayes_verifier.py # Python mirror of firmware Naive Bayes model
+├── data/sample_data.txt                      # Field calibration & classification log excerpt
+├── docs/images/                              # Circuit, 3D CAD, field test & SMS proofs
+├── firmware/paddy_field_monitor.ino          # Arduino acquisition, Naive Bayes & SIM7000E uplink
+├── tests/test_naive_bayes.py                 # CI classification verification suite
 └── README.md
 ```
 
-## Quick Start
+Run classifier verification locally:
 
-1. Open `firmware/paddy_field_monitor.ino` in Arduino IDE or PlatformIO.
-2. Configure your APN and target telemetry endpoint credentials inside the firmware configuration block (never commit live SIM/API keys).
-3. Calibrate the `TCS3200` frequency scaling and `FC-28` dry/wet reference bounds before field deployment.
-4. Flash to the target controller and verify AT command handshakes (`AT+CSQ`, `AT+CNACT`) over the serial monitor.
+```bash
+python -m unittest discover -s tests -v
+```
 
-## Author & Portfolio
+## Author & Citations
 
-- **Author:** Oktafian Bayu Prakosa, S.T. (Electrical & Industrial Automation Engineer)
-- **Interactive Portfolio:** https://bit.ly/oktafianbp-portfolio
-- **LinkedIn:** https://www.linkedin.com/in/oktafianbp/
-- **GitHub:** https://github.com/oktafianbp
+* **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio](https://oktafianbp.github.io/#sim-naive-bayes) · [UII DSpace Thesis](https://dspace.uii.ac.id/handle/123456789/58423) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))
