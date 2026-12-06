@@ -74,3 +74,10 @@ flowchart LR
 * **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
 * **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
 
+
+## Interactive Google Colab Computational Lab
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb)
+
+* **Notebook:** [`notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb`](notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb) (`GaussianNB` `93.34%` field benchmark across `n=50` samples, 10-fold CV vs Random Forest/MLP, and zero-dependency ESP32 C99 header compilation via `emlearn`).
+* **Exported 300 DPI Vector Plot:** [`docs/colab_03_edge_ml_tinyml_benchmark.svg`](docs/colab_03_edge_ml_tinyml_benchmark.svg)
