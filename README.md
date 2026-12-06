@@ -81,3 +81,28 @@ flowchart LR
 
 * **Notebook:** [`notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb`](notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb) (`GaussianNB` `93.34%` field benchmark across `n=50` samples, 10-fold CV vs Random Forest/MLP, and zero-dependency ESP32 C99 header compilation via `emlearn`).
 * **Exported 300 DPI Vector Plot:** [`docs/colab_03_edge_ml_tinyml_benchmark.svg`](docs/colab_03_edge_ml_tinyml_benchmark.svg)
+
+<!-- DIATAXIS_V7_START -->
+---
+
+## 1. Tutorial (Quickstart)
+
+1. Run `python -m unittest discover -s tests -v` (`test_naive_bayes.py`) across 50 calibrated samples (`93.34%`).
+2. Launch [Colab 03](https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb) comparing Gaussian Bayes vs C99 `emlearn`.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb)
+
+## 2. How-To Guides
+
+- Include `firmware/naive_bayes_weights.h` in Arduino/ESP32 builds and copy `firmware/secrets.h.example`.
+- Calibrate TCS3200/TCS34725 white balance before sampling paddy field moisture.
+
+## 3. Reference
+
+- [C4 Model Architecture Diagram](docs/c4_architecture.svg)
+- `firmware/naive_bayes_weights.h` & UII DSpace Thesis Handle `123456789/58423`
+![C4 Model Architecture](docs/c4_architecture.svg)
+
+## 4. Explanation
+
+Running zero-heap static Gaussian Naive Bayes inference directly on the ESP32 cuts cellular MQTT payload frequency and sustains `~2.8-day` off-grid solar autonomy.
+<!-- DIATAXIS_V7_END -->
