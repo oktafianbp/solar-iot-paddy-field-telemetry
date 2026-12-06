@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Solar-Powered 4G LTE Field Telemetry & On-Device Naive Bayes Classifier"
+message: "If you reference this engineering architecture or verification suite, please cite this metadata."
+authors:
+  - family-names: "Prakosa"
+    given-names: "Oktafian Bayu"
+repository-code: "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry"
+url: "https://oktafianbp.github.io/"
+license: "MIT"
+abstract: "Off-grid solar cellular telemetry node (Arduino + SIM7000E + TCS3200 + FC-28) running on-device Gaussian Naive Bayes soil fertility classification at 93.34% moisture field accuracy."
