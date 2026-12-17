@@ -7,11 +7,11 @@
 # Solar-Powered 4G LTE/NB-IoT Paddy Field Telemetry & Edge Naive Bayes
 
 [![Solar IoT Thesis & Naive Bayes CI](https://github.com/oktafianbp/solar-iot-paddy-field-telemetry/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/solar-iot-paddy-field-telemetry/actions/workflows/ci.yml)
-[![Interactive NB Explorer](https://img.shields.io/badge/Live_Classifier_Lab-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#sim-naive-bayes)
+[![Interactive NB Explorer](https://img.shields.io/badge/Live_Classifier_Lab-oktafianbp.github.io-047857)](https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/)
 
 Undergraduate Thesis (Bachelor of Electrical Engineering, Universitas Islam Indonesia, defended **July 2025**, [UII DSpace Open Access](https://dspace.uii.ac.id/handle/123456789/58423)). Combines off-grid Solar PV power (`21.41 V` solar peak, `~2.8-day` battery autonomy), **SIM7000E 4G LTE / NB-IoT cellular uplink**, multi-sensor moisture/RGB acquisition (`FC-28`, `TCS3200`), and **on-device Gaussian Naive Bayes inference** validated in live paddy-field trials at **93.34% soil moisture accuracy** (`6.66%` mean error vs calibrated meter, `n = 50`).
 
-* **Try the Exact Firmware Classifier Online:** [Interactive Gaussian Naive Bayes Soil Fertility Lab](https://oktafianbp.github.io/#sim-naive-bayes) · [Zero-Login Colab Lab 03 Report](https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/)
+* **Try the Exact Firmware Classifier Online:** [Interactive Gaussian Naive Bayes Soil Fertility Lab](https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/) · [Zero-Login Colab Lab 03 Report](https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/)
 
 ---
 
@@ -55,7 +55,7 @@ python -m unittest discover -s tests -v
 
 ## Author & Citations
 
-* **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio](https://oktafianbp.github.io/#sim-naive-bayes) · [UII DSpace Thesis](https://dspace.uii.ac.id/handle/123456789/58423) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))
+* **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio](https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/) · [UII DSpace Thesis](https://dspace.uii.ac.id/handle/123456789/58423) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))
 
 ---
 
