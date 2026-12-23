@@ -19,3 +19,23 @@ jobs:
           python-version: '3.12'
       - name: Run Gaussian Naive Bayes & Thesis Telemetry Tests
         run: python -m unittest discover -s tests -v
+
+  compile-firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2
+      - name: Install Arduino AVR Core & Required Libraries
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install "TinyGSM" "Blynk" "SD"
+      - name: Compile Arduino UNO Paddy Field Telemetry Firmware
+        run: |
+          mkdir -p /tmp/fw_build/paddy_field_monitor
+          cp firmware/paddy_field_monitor.ino /tmp/fw_build/paddy_field_monitor/
+          [ -f firmware/naive_bayes_weights.h ] && cp firmware/naive_bayes_weights.h /tmp/fw_build/paddy_field_monitor/ || true
+          [ -f firmware/secrets.h.example ] && cp firmware/secrets.h.example /tmp/fw_build/paddy_field_monitor/secrets.h || true
+          arduino-cli compile --fqbn arduino:avr:uno /tmp/fw_build/paddy_field_monitor

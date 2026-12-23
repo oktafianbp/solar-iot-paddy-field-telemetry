@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="06 Off-Grid Solar Paddy Field Telemetry (Arduino UNO + SIM7000E 4G) - STATUS: DERIVED FROM FIRMWARE (POST-PIVOT AS-BUILT)">
+<defs>
+<pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECE8" stroke-width="0.65"/>
+</pattern>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#0F172A"/></marker>
+<marker id="arrs-ink" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#0F172A"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#0B5D4E"/></marker>
+<marker id="arrs-teal" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#0B5D4E"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#1D4ED8"/></marker>
+<marker id="arrs-blue" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#1D4ED8"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#B45309"/></marker>
+<marker id="arrs-amber" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#B45309"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#BE123C"/></marker>
+<marker id="arrs-red" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#BE123C"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="560" fill="#FAFBF9"/>
+<rect x="0" y="56" width="960" height="452" fill="url(#bp-grid)"/>
+<rect x="1" y="1" width="958" height="558" rx="6" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="1" y="1" width="958" height="55" rx="6" fill="#FFFFFF"/>
+<line x1="1" y1="56" x2="959" y2="56" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="16" y="12" width="38" height="32" rx="5" fill="#0B5D4E"/>
+<text x="35" y="33" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">06</text>
+<text x="64" y="26" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Off-Grid Solar Paddy Field Telemetry (Arduino UNO + SIM7000E 4G)</text>
+<text x="64" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" fill="#475569">Post-Pivot As-Built Power Rail, FC-28 Moisture, TCS3200 RGB, MicroSD &amp; 4G LTE/NB-IoT</text>
+<rect x="601.8" y="14" width="340.2" height="28" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="771.9" y="31.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1D4ED8">STATUS: DERIVED FROM FIRMWARE (POST-PIVOT AS-BUILT)</text>
+<g id="layer-shapes">
+<rect x="16.0" y="70.0" width="928.0" height="94.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/>
+<rect x="26.0" y="62.0" width="342.6" height="15.0" rx="3" fill="#FAFBF9"/>
+<rect x="28.0" y="86.0" width="214.0" height="68.0" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<path d="M 28.0 110.0 L 28.0 92.0 Q 28.0 86.0 34.0 86.0 L 236.0 86.0 Q 242.0 86.0 242.0 92.0 L 242.0 110.0 Z" fill="#1D4ED8"/>
+<rect x="270.0" y="86.0" width="206.0" height="68.0" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+<path d="M 270.0 110.0 L 270.0 92.0 Q 270.0 86.0 276.0 86.0 L 470.0 86.0 Q 476.0 86.0 476.0 92.0 L 476.0 110.0 Z" fill="#B45309"/>
+<rect x="504.0" y="86.0" width="196.0" height="68.0" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+<path d="M 504.0 110.0 L 504.0 92.0 Q 504.0 86.0 510.0 86.0 L 694.0 86.0 Q 700.0 86.0 700.0 92.0 L 700.0 110.0 Z" fill="#0F172A"/>
+<rect x="728.0" y="86.0" width="204.0" height="68.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
+<path d="M 728.0 110.0 L 728.0 92.0 Q 728.0 86.0 734.0 86.0 L 926.0 86.0 Q 932.0 86.0 932.0 92.0 L 932.0 110.0 Z" fill="#0B5D4E"/>
+<rect x="16.0" y="182.0" width="304.0" height="312.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/>
+<rect x="26.0" y="174.0" width="144.2" height="15.0" rx="3" fill="#FAFBF9"/>
+<rect x="640.0" y="182.0" width="304.0" height="312.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/>
+<rect x="650.0" y="174.0" width="169.0" height="15.0" rx="3" fill="#FAFBF9"/>
+<rect x="28.0" y="202.0" width="280.0" height="114.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
+<path d="M 28.0 226.0 L 28.0 208.0 Q 28.0 202.0 34.0 202.0 L 302.0 202.0 Q 308.0 202.0 308.0 208.0 L 308.0 226.0 Z" fill="#0B5D4E"/>
+<rect x="28.0" y="336.0" width="280.0" height="144.0" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+<path d="M 28.0 360.0 L 28.0 342.0 Q 28.0 336.0 34.0 336.0 L 302.0 336.0 Q 308.0 336.0 308.0 342.0 L 308.0 360.0 Z" fill="#B45309"/>
+<rect x="356.0" y="202.0" width="248.0" height="278.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
+<path d="M 356.0 226.0 L 356.0 208.0 Q 356.0 202.0 362.0 202.0 L 598.0 202.0 Q 604.0 202.0 604.0 208.0 L 604.0 226.0 Z" fill="#0B5D4E"/>
+<rect x="652.0" y="202.0" width="280.0" height="114.0" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+<path d="M 652.0 226.0 L 652.0 208.0 Q 652.0 202.0 658.0 202.0 L 926.0 202.0 Q 932.0 202.0 932.0 208.0 L 932.0 226.0 Z" fill="#0F172A"/>
+<rect x="652.0" y="336.0" width="280.0" height="144.0" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<path d="M 652.0 360.0 L 652.0 342.0 Q 652.0 336.0 658.0 336.0 L 926.0 336.0 Q 932.0 336.0 932.0 342.0 L 932.0 360.0 Z" fill="#1D4ED8"/>
+</g>
+<g id="layer-wires">
+<path d="M 242.0 120.0 L 270.0 120.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+<path d="M 476.0 120.0 L 504.0 120.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-amber)"/>
+<path d="M 700.0 120.0 L 728.0 120.0" fill="none" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<path d="M 830.0 154.0 L 830.0 174.0 L 480.0 174.0 L 480.0 202.0" fill="none" stroke="#0B5D4E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<rect x="564.6" y="163.8" width="110.8" height="13.5" rx="3" fill="#FAFBF9" stroke="#0B5D4E" stroke-width="0.7" opacity="0.96"/>
+<path d="M 308.0 258.0 L 356.0 258.0" fill="none" stroke="#0B5D4E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<path d="M 308.0 408.0 L 356.0 408.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrs-amber)" marker-end="url(#arr-amber)"/>
+<path d="M 604.0 258.0 L 652.0 258.0" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrs-ink)" marker-end="url(#arr-ink)"/>
+<path d="M 604.0 408.0 L 652.0 408.0" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrs-blue)" marker-end="url(#arr-blue)"/>
+</g>
+<g id="layer-labels">
+<text x="32.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#475569">OFF-GRID SOLAR POWER RAIL (12 V SLA -&gt; 5 V REGULATED)</text>
+<text x="38.0" y="101.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">Solar PV Panel</text>
+<text x="232.0" y="101.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">PV</text>
+<text x="38.0" y="126.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Open-Loop : 17.36-21.41 V</text>
+<text x="38.0" y="140.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Under Load: 11.56-12.60 V</text>
+<text x="280.0" y="101.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">PWM Charge Controller</text>
+<text x="466.0" y="101.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">PWM</text>
+<text x="280.0" y="126.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Solar -&gt; 12 V SLA Charge</text>
+<text x="280.0" y="140.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Over-discharge protection</text>
+<text x="514.0" y="101.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">12 V 7 Ah SLA Battery</text>
+<text x="690.0" y="101.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">12 V</text>
+<text x="514.0" y="126.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Sealed Lead-Acid Storage</text>
+<text x="514.0" y="140.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Overnight field autonomy</text>
+<text x="738.0" y="101.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">XL4015 Buck Converter</text>
+<text x="922.0" y="101.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">5 V DC</text>
+<text x="738.0" y="126.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Steps 12 V -&gt; 5 V DC Rail</text>
+<text x="738.0" y="140.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Powers UNO + SIM7000E</text>
+<text x="32.0" y="184.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#475569">GROUNDED SOIL SENSORS</text>
+<text x="656.0" y="184.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#475569">LOCAL LOGGING &amp; 4G UPLINK</text>
+<text x="38.0" y="217.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">FC-28 Soil Moisture Probe</text>
+<text x="298.0" y="217.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">A0 ADC</text>
+<text x="38.0" y="242.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Analog Pin : Arduino A0</text>
+<text x="38.0" y="258.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Accuracy   : 93.34% (n = 50)</text>
+<text x="38.0" y="275.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Mean Error : 6.66% vs reference</text>
+<text x="38.0" y="291.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Field soil volumetric check</text>
+<text x="38.0" y="351.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">TCS3200 RGB Soil Color Sensor</text>
+<text x="298.0" y="351.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">RGB</text>
+<text x="38.0" y="376.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Freq Scaling : D6 (S0), D7 (S1)</text>
+<text x="38.0" y="392.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Filter Select: A3 (S2), A4 (S3)</text>
+<text x="38.0" y="409.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Pulse Output : D2 (OUT freq)</text>
+<text x="38.0" y="425.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Dataset      : 6 field samples</text>
+<text x="38.0" y="442.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Optical paddy fertility proxy</text>
+<text x="366.0" y="217.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">Arduino UNO (ATmega328P)</text>
+<text x="594.0" y="217.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">5 V UNO</text>
+<text x="366.0" y="242.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Post-Pivot MCU (Table 5.5)</text>
+<text x="366.0" y="258.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Replaced NodeMCU ESP32</text>
+<text x="366.0" y="275.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Supply: 5 V from XL4015</text>
+<text x="366.0" y="291.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">-------------------------</text>
+<text x="366.0" y="308.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">LEFT (Sensors):</text>
+<text x="366.0" y="324.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  A0        &lt;- FC-28 AO</text>
+<text x="366.0" y="341.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  D6/D7     -&gt; TCS S0/S1</text>
+<text x="366.0" y="357.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  A3/A4     -&gt; TCS S2/S3</text>
+<text x="366.0" y="374.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  D2        &lt;- TCS OUT</text>
+<text x="366.0" y="390.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">RIGHT (SPI &amp; UART):</text>
+<text x="366.0" y="407.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  D10..D13  -&gt; MicroSD SPI</text>
+<text x="366.0" y="423.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  D3 (RX) / D4 (TX) SoftSer</text>
+<text x="662.0" y="217.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">MicroSD Card SPI Data Logger</text>
+<text x="922.0" y="217.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">SPI</text>
+<text x="662.0" y="242.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">D10 (CS)   | D11 (MOSI)</text>
+<text x="662.0" y="258.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">D12 (MISO) | D13 (SCK)</text>
+<text x="662.0" y="275.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Offline CSV backup during</text>
+<text x="662.0" y="291.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">rural cellular dropouts</text>
+<text x="662.0" y="351.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">SIM7000E 4G LTE / NB-IoT Modem</text>
+<text x="922.0" y="351.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">4G LTE</text>
+<text x="662.0" y="376.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">UART: D3 (RX) / D4 (TX)</text>
+<text x="662.0" y="392.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">      SoftwareSerial Link</text>
+<text x="662.0" y="409.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Uplink 1: Blynk Android App</text>
+<text x="662.0" y="425.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Uplink 2: SMS Field Alerts</text>
+<text x="662.0" y="442.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">External SMA whip antenna</text>
+<text x="620.0" y="173.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0B5D4E">5 V Regulated Rail</text>
+</g>
+<rect x="16" y="508" width="928" height="42" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="26" y="525" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F172A">Source: paddy_field_monitor.ino + UII B.Eng. Thesis Tables 5.1-5.8 (pp. 75-84, Appendix p. 91) | Units: BIPM SI (V, Ah, %)</text>
+<text x="26" y="541" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" fill="#475569">Post-pivot from NodeMCU ESP32 -&gt; Arduino UNO (Table 5.5) | FC-28: 93.34% acc (n=50, 6.66% err) | TCS3200: 6 paddy soil samples</text>
+</svg>
