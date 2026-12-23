@@ -328,7 +328,7 @@ void setup() {
   modem.gprsConnect(apn, gprsUser, gprsPass);
 
   // ---- Blynk over GSM/LTE ----
-  Blynk.begin(BLYNK_AUTH_TOKEN, modem, gsmClient, apn, gprsUser, gprsPass);
+  Blynk.begin(BLYNK_AUTH_TOKEN, modem, apn, gprsUser, gprsPass);
 
   // ---- Periodic sensor read + report (every 30s) ----
   timer.setInterval(30000L, sensorReportCycle);
