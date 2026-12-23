@@ -26,12 +26,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Setup Arduino CLI
         uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2
-      - name: Install Arduino AVR Core & Required Libraries
+      - name: Install Arduino AVR Core & Pinned Stable Libraries
         run: |
           arduino-cli config init --overwrite
           arduino-cli core update-index
-          arduino-cli core install arduino:avr
-          arduino-cli lib install "TinyGSM" "Blynk" "SD"
+          arduino-cli core install arduino:avr@1.8.6
+          arduino-cli lib install "TinyGSM@0.12.0" "Blynk@1.3.2" "SD@1.3.0"
       - name: Compile Arduino UNO Paddy Field Telemetry Firmware
         run: |
           mkdir -p /tmp/fw_build/paddy_field_monitor

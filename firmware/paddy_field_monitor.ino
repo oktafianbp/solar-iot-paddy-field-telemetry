@@ -4,45 +4,47 @@
  *  Bachelor Thesis / Final Project - 2024-2025
  * ----------------------------------------------------------------------------
  *  Signal flow:
- *    Soil moisture + TCS3200 color sensor -> Arduino Uno
- *      -> on-device Gaussian Naive Bayes soil classifier
- *      -> SIM7000E (GSM/LTE) uplink
- *      -> Blynk dashboard (Android app) + SMS alert
+ *    Soil moisture (FC-28) + TCS3200 color sensor -> Arduino Uno (ATmega328P)
+ *      -> on-device Gaussian Naive Bayes soil classifier (O(1) RAM streaming)
+ *      -> SIM7000E (4G LTE/NB-IoT) uplink
+ *      -> Blynk dashboard (V0..V4) + SMS alert + MicroSD SPI backup (D10-D13)
  *
- *  Hardware:
- *    - Arduino Uno
+ *  Hardware (Post-Pivot Deployed Configuration):
+ *    - Arduino Uno (ATmega328P, 32 KB Flash / 2 KB SRAM)
  *    - TCS3200 color sensor        (soil nutrient / fertility classification)
- *    - Capacitive/resistive soil moisture sensor (analog)
- *    - SIM7000E GSM/LTE module     (Blynk uplink + SMS alert)
- *    - SD card module              (local data logging, offline backup)
- *    - Off-grid solar PV + SCC + battery (power, handled in hardware design)
+ *    - FC-28 soil moisture sensor  (analog A0)
+ *    - SIM7000E 4G LTE/NB-IoT      (SoftwareSerial D3/D4, PWRKEY D5, RESET A5)
+ *    - MicroSD SPI logger          (CS D10, MOSI D11, MISO D12, SCK D13)
+ *    - Off-grid Solar PV + PWM SCC + 12 V 7 Ah SLA + XL4015 buck (power)
  *
- *  NOTE ON LIBRARIES (install via Arduino Library Manager):
- *    - TinyGSM            by Volodymyr Shymanskyy
- *    - Blynk              by Volodymyr Shymanskyy / Blynk (BlynkSimpleTinyGSM.h)
- *    - SD                 (bundled with Arduino IDE)
- *
- *  NOTE ON MEMORY:
- *    TinyGSM + Blynk together are close to the limit of the ATmega328's 2KB
- *    RAM. If you see random resets/lockups, reduce TINY_GSM_RX_BUFFER below,
- *    or move to a board with more RAM (e.g. Arduino Mega / ESP32).
+ *  Pinned Stable Libraries:
+ *    - TinyGSM 0.12.0   (Volodymyr Shymanskyy)
+ *    - Blynk   1.3.2    (BlynkSimpleTinyGSM.h, trimmed via BLYNK_NO_* macros)
+ *    - SD      1.3.0    (Arduino standard SPI MicroSD library)
  * ============================================================================
  */
 
-// ---- Reduce TinyGSM's internal RX buffer to help fit Arduino Uno's RAM ----
-#define TINY_GSM_RX_BUFFER 256
-
-// ---- Select the correct TinyGSM modem BEFORE including TinyGsmClient.h ----
+// ---- Trim TinyGSM & Blynk footprint for ATmega328P (32 KB Flash / 2 KB SRAM) ----
+#define TINY_GSM_RX_BUFFER   64
 #define TINY_GSM_MODEM_SIM7000
+#define TINY_GSM_USE_GPRS    true
+#define TINY_GSM_USE_WIFI    false
 
-// ---- Blynk template info (from your Blynk.Console device) ----
-#define BLYNK_TEMPLATE_ID   "YOUR_TEMPLATE_ID"
-#define BLYNK_TEMPLATE_NAME "Paddy Field Monitor"
-#define BLYNK_AUTH_TOKEN    "YOUR_BLYNK_AUTH_TOKEN"
-// #define BLYNK_PRINT Serial   // uncomment for verbose Blynk debug over Serial
+#define BLYNK_NO_BUILTIN
+#define BLYNK_NO_FANCY_LOGO
+#define BLYNK_NO_INFO
+#define BLYNK_NO_FLOAT
+#define BLYNK_MAX_SENDBYTES  64
+#define BLYNK_MAX_READBYTES  64
+
+// ---- Blynk template info (replace locally via secrets.h; never commit tokens) ----
+#define BLYNK_TEMPLATE_ID    "YOUR_TEMPLATE_ID"
+#define BLYNK_TEMPLATE_NAME  "Paddy Field Monitor"
+#define BLYNK_AUTH_TOKEN     "YOUR_BLYNK_AUTH_TOKEN"
 
 #include <Arduino.h>
-#include <math.h>
+#include <avr/pgmspace.h>
+#include <stdio.h>
 #include <SPI.h>
 #include <SD.h>
 #include <SoftwareSerial.h>
@@ -53,291 +55,263 @@
 // ==============================  PINS  ==============================
 // =====================================================================
 // TCS3200 color sensor
-#define S0 6
-#define S1 7
-#define S2 A3
-#define S3 A4
+#define S0      6
+#define S1      7
+#define S2      A3
+#define S3      A4
 #define TCS_OUT 2
 
-// Soil moisture (analog)
+// Soil moisture (FC-28 analog)
 #define SOIL_PIN A0
 
-// SD card (SPI chip-select). Uno hardware SPI = pins 11(MOSI)/12(MISO)/13(SCK).
+// MicroSD SPI chip-select (Uno hardware SPI: D11 MOSI, D12 MISO, D13 SCK)
 #define SD_CS_PIN 10
 
-// SIM7000E (SoftwareSerial) - Arduino RX <- Modem TX, Arduino TX -> Modem RX
-#define SIM7000_RX 3   // to module TX
-#define SIM7000_TX 4   // to module RX
+// SIM7000E (SoftwareSerial): Arduino RX <- Modem TX, Arduino TX -> Modem RX
+#define SIM7000_RX     3
+#define SIM7000_TX     4
 #define SIM7000_PWRKEY 5
-#define SIM7000_RESET  A5  // optional, tie HIGH if module has no RESET pin wired
+#define SIM7000_RESET  A5
 
 // =====================================================================
 // =========================  GSM / SMS CONFIG  ========================
 // =====================================================================
-const char apn[]      = "internet";           // TODO: set your SIM card's APN
-const char gprsUser[]  = "";
-const char gprsPass[]  = "";
-const char alertPhoneNumber[] = "+62xxxxxxxxxx"; // TODO: farmer/owner phone number
+static const char APN[]              = "internet";
+static const char GPRS_USER[]        = "";
+static const char GPRS_PASS[]        = "";
+static const char ALERT_PHONE[]      = "+62xxxxxxxxxx";
 
-#define PI 3.14159265358979323846
+static const unsigned long REPORT_INTERVAL_MS = 30000UL;
+static const uint8_t COLOR_SAMPLES = 100;
 
 // =====================================================================
-// ======================  GAUSSIAN NAIVE BAYES  =======================
+// ==============  GAUSSIAN NAIVE BAYES (PRECOMPUTED)  =================
 // =====================================================================
-struct RGBModel {
-  float meanR, stdR;
-  float meanG, stdG;
-  float meanB, stdB;
-  float prior;
+// Trained offline from calibration dataset:
+//   Subur:        mean={230.02, 288.70, 257.12}, std={2.61, 3.11, 5.10}, prior=0.5
+//   Kurang Subur: mean={156.28, 183.36, 162.68}, std={4.94, 5.66, 4.94}, prior=0.5
+// Precomputed log-normalizer = ln(prior) - sum(ln(sqrt(2*pi) * std_i))
+// Precomputed inv2Var_i      = 1.0 / (2.0 * std_i^2)
+struct NBClassConst {
+  float meanR, inv2VarR;
+  float meanG, inv2VarG;
+  float meanB, inv2VarB;
+  float logNorm;
 };
 
-// Trained offline from calibration dataset (see /docs for methodology)
-RGBModel subur       = {230.02f, 2.61f, 288.70f, 3.11f, 257.12f, 5.10f, 0.5f};
-RGBModel kurangSubur  = {156.28f, 4.94f, 183.36f, 5.66f, 162.68f, 4.94f, 0.5f};
+static const NBClassConst MODEL_SUBUR = {
+  230.02f, 0.0733988f,
+  288.70f, 0.0516951f,
+  257.12f, 0.0192234f,
+  -7.175341f
+};
+
+static const NBClassConst MODEL_KURANG = {
+  156.28f, 0.0204888f,
+  183.36f, 0.0156076f,
+  162.68f, 0.0204888f,
+  -8.377211f
+};
+
+enum SoilClass : uint8_t {
+  SOIL_INVALID = 0,
+  SOIL_AMBIGUOUS = 1,
+  SOIL_FERTILE = 2,
+  SOIL_POOR = 3
+};
+
+static const char LBL_INVALID[]   PROGMEM = "Data tidak valid";
+static const char LBL_AMBIGUOUS[] PROGMEM = "Sulit diklasifikasikan";
+static const char LBL_FERTILE[]   PROGMEM = "Tanah Sangat Subur";
+static const char LBL_POOR[]      PROGMEM = "Tanah Kurang Subur";
+
+static void copySoilLabel(SoilClass cls, char* dst, size_t dstSize) {
+  const char* src = LBL_INVALID;
+  if (cls == SOIL_AMBIGUOUS) src = LBL_AMBIGUOUS;
+  else if (cls == SOIL_FERTILE) src = LBL_FERTILE;
+  else if (cls == SOIL_POOR) src = LBL_POOR;
+  strncpy_P(dst, src, dstSize - 1);
+  dst[dstSize - 1] = '\0';
+}
 
 // =====================================================================
 // ============================  GLOBALS  ==============================
 // =====================================================================
 SoftwareSerial SerialSIM7000(SIM7000_RX, SIM7000_TX);
 TinyGsm        modem(SerialSIM7000);
-TinyGsmClient  gsmClient(modem);
 
-BlynkTimer timer;
-
-bool sdReady = false;
-String lastKlasifikasi = "";   // used to avoid spamming duplicate SMS alerts
+static bool          sdReady      = false;
+static SoilClass     lastClass    = SOIL_INVALID;
+static unsigned long lastReportMs = 0;
 
 // =====================================================================
 // ===========================  TCS3200  ===============================
 // =====================================================================
-void setupTCS3200() {
-  pinMode(S0, OUTPUT); pinMode(S1, OUTPUT);
-  pinMode(S2, OUTPUT); pinMode(S3, OUTPUT);
+static void setupTCS3200() {
+  pinMode(S0, OUTPUT);
+  pinMode(S1, OUTPUT);
+  pinMode(S2, OUTPUT);
+  pinMode(S3, OUTPUT);
   pinMode(TCS_OUT, INPUT);
-  digitalWrite(S0, HIGH); digitalWrite(S1, LOW); // 20% frequency scaling
+  digitalWrite(S0, HIGH);
+  digitalWrite(S1, LOW); // 20% frequency scaling
 }
 
-void readColorSensor(int* R, int* G, int* B) {
-  digitalWrite(S2, LOW);  digitalWrite(S3, LOW);
-  *R = pulseIn(TCS_OUT, LOW, 30000); if (*R == 0) *R = 30000;
-
-  digitalWrite(S2, HIGH); digitalWrite(S3, HIGH);
-  *G = pulseIn(TCS_OUT, LOW, 30000); if (*G == 0) *G = 30000;
-
-  digitalWrite(S2, LOW);  digitalWrite(S3, HIGH);
-  *B = pulseIn(TCS_OUT, LOW, 30000); if (*B == 0) *B = 30000;
+static uint16_t readChannelPulse(uint8_t s2State, uint8_t s3State) {
+  digitalWrite(S2, s2State);
+  digitalWrite(S3, s3State);
+  unsigned long pw = pulseIn(TCS_OUT, LOW, 30000UL);
+  return (pw == 0UL) ? 30000U : (uint16_t)pw;
 }
 
-void computeMeanStd(int arr[], int n, float* mean, float* stddev) {
-  float sum = 0, sum_sq = 0;
-  for (int i = 0; i < n; i++) {
-    sum += arr[i];
-    sum_sq += (float)arr[i] * arr[i];
-  }
-  *mean = sum / n;
-  float variance = (sum_sq / n) - (*mean) * (*mean);
-  if (variance < 0) variance = 0;
-  *stddev = sqrt(variance);
+static float classLogLikelihood(const NBClassConst& m, float r, float g, float b) {
+  float dr = r - m.meanR;
+  float dg = g - m.meanG;
+  float db = b - m.meanB;
+  return m.logNorm - (dr * dr * m.inv2VarR + dg * dg * m.inv2VarG + db * db * m.inv2VarB);
 }
 
-float gaussianLogProbability(float x, float mean, float stddev) {
-  if (stddev < 1.0f) stddev = 1.0f;  // guard against near-zero variance
-  float variance = stddev * stddev;
-  float exponent = -((x - mean) * (x - mean)) / (2.0f * variance);
-  return exponent - log(sqrt(2.0f * PI * variance));
-}
-
-String classifySoil(int R, int G, int B) {
-  float logPSubur = log(subur.prior) +
-    gaussianLogProbability(R, subur.meanR, subur.stdR) +
-    gaussianLogProbability(G, subur.meanG, subur.stdG) +
-    gaussianLogProbability(B, subur.meanB, subur.stdB);
-
-  float logPKurang = log(kurangSubur.prior) +
-    gaussianLogProbability(R, kurangSubur.meanR, kurangSubur.stdR) +
-    gaussianLogProbability(G, kurangSubur.meanG, kurangSubur.stdG) +
-    gaussianLogProbability(B, kurangSubur.meanB, kurangSubur.stdB);
-
-  Serial.print(F("logPSubur  : ")); Serial.println(logPSubur, 6);
-  Serial.print(F("logPKurang : ")); Serial.println(logPKurang, 6);
+static SoilClass classifySoil(int r, int g, int b) {
+  float logPSubur  = classLogLikelihood(MODEL_SUBUR, (float)r, (float)g, (float)b);
+  float logPKurang = classLogLikelihood(MODEL_KURANG, (float)r, (float)g, (float)b);
 
   if (isnan(logPSubur) || isnan(logPKurang)) {
-    return "Data tidak valid";
+    return SOIL_INVALID;
   }
-  if (fabs(logPSubur - logPKurang) < 2.0f) {
-    return "Sulit diklasifikasikan";
+  float diff = logPSubur - logPKurang;
+  if (diff < 0.0f) diff = -diff;
+  if (diff < 2.0f) {
+    return SOIL_AMBIGUOUS;
   }
-  return (logPSubur > logPKurang) ? "Tanah Sangat Subur" : "Tanah Kurang Subur";
+  return (logPSubur > logPKurang) ? SOIL_FERTILE : SOIL_POOR;
 }
 
 // =====================================================================
-// ========================  SIM7000E POWER-ON  =========================
+// ========================  SIM7000E POWER-ON  ========================
 // =====================================================================
-void powerOnModem() {
+static void powerOnModem() {
   pinMode(SIM7000_PWRKEY, OUTPUT);
   pinMode(SIM7000_RESET, OUTPUT);
   digitalWrite(SIM7000_RESET, HIGH);
 
-  // Standard SIM7000 power-on pulse: PWRKEY LOW for ~1.2s
   digitalWrite(SIM7000_PWRKEY, HIGH);
   delay(100);
   digitalWrite(SIM7000_PWRKEY, LOW);
   delay(1200);
   digitalWrite(SIM7000_PWRKEY, HIGH);
-  delay(3000); // give the module time to boot
+  delay(3000);
 }
 
 // =====================================================================
-// ============================  SD LOGGING  ============================
+// ============================  SD LOGGING  ===========================
 // =====================================================================
-void logToSD(float meanR, float meanG, float meanB,
-             const String &klasifikasi, int moisturePercent) {
+static void logToSD(int meanR, int meanG, int meanB, const char* label, int moisturePercent) {
   if (!sdReady) return;
   File dataFile = SD.open("data.txt", FILE_WRITE);
   if (dataFile) {
-    dataFile.print("Rata2 R: "); dataFile.print(meanR);
-    dataFile.print(", G: ");     dataFile.print(meanG);
-    dataFile.print(", B: ");     dataFile.print(meanB);
-    dataFile.print(", Klasifikasi: "); dataFile.print(klasifikasi);
-    dataFile.print(", Moisture: ");    dataFile.print(moisturePercent);
-    dataFile.println("%");
+    dataFile.print(F("R:")); dataFile.print(meanR);
+    dataFile.print(F(",G:")); dataFile.print(meanG);
+    dataFile.print(F(",B:")); dataFile.print(meanB);
+    dataFile.print(F(",K:")); dataFile.print(label);
+    dataFile.print(F(",M:")); dataFile.print(moisturePercent);
+    dataFile.println(F("%"));
     dataFile.close();
   } else {
-    Serial.println(F("Gagal menulis ke data.txt"));
+    Serial.println(F("SD write err"));
   }
 }
 
 // =====================================================================
-// ==========================  SMS ALERTING  =============================
+// ==========================  SMS ALERTING  ===========================
 // =====================================================================
-void sendSmsAlert(const String &klasifikasi, int moisturePercent) {
-  String msg = "PERINGATAN SAWAH\n";
-  msg += "Kondisi tanah: " + klasifikasi + "\n";
-  msg += "Kelembaban: " + String(moisturePercent) + "%";
-
-  bool ok = modem.sendSMS(alertPhoneNumber, msg);
-  Serial.print(F("Kirim SMS alert: "));
-  Serial.println(ok ? F("berhasil") : F("gagal"));
-}
-
-// Only alert when the classification actually changes to an unfavorable
-// state, to avoid spamming SMS every reporting cycle.
-void maybeSendAlert(const String &klasifikasi, int moisturePercent) {
-  bool isAlertCondition = (klasifikasi == "Tanah Kurang Subur") ||
-                          (klasifikasi == "Data tidak valid") ||
-                          (moisturePercent < 20);
-
-  if (isAlertCondition && klasifikasi != lastKlasifikasi) {
-    sendSmsAlert(klasifikasi, moisturePercent);
+static void maybeSendAlert(SoilClass cls, const char* label, int moisturePercent) {
+  bool isAlert = (cls == SOIL_POOR) || (cls == SOIL_INVALID) || (moisturePercent < 20);
+  if (isAlert && cls != lastClass) {
+    char smsBuf[84];
+    snprintf_P(smsBuf, sizeof(smsBuf),
+               PSTR("PERINGATAN SAWAH\nTanah: %s\nKelembaban: %d%%"),
+               label, moisturePercent);
+    bool ok = modem.sendSMS(ALERT_PHONE, smsBuf);
+    Serial.println(ok ? F("SMS OK") : F("SMS ERR"));
   }
-  lastKlasifikasi = klasifikasi;
+  lastClass = cls;
 }
 
 // =====================================================================
-// =======================  SENSOR + REPORT CYCLE  ======================
+// =======================  SENSOR + REPORT CYCLE  =====================
 // =====================================================================
-void sensorReportCycle() {
-  const int N = 100;
-  static int R_vals[N], G_vals[N], B_vals[N];
-  int R, G, B;
-
-  for (int i = 0; i < N; i++) {
-    readColorSensor(&R, &G, &B);
-    R_vals[i] = R;
-    G_vals[i] = G;
-    B_vals[i] = B;
+static void sensorReportCycle() {
+  // O(1) RAM streaming accumulation over 100 TCS3200 samples
+  uint32_t sumR = 0, sumG = 0, sumB = 0;
+  for (uint8_t i = 0; i < COLOR_SAMPLES; i++) {
+    sumR += readChannelPulse(LOW, LOW);
+    sumG += readChannelPulse(HIGH, HIGH);
+    sumB += readChannelPulse(LOW, HIGH);
     delay(10);
   }
 
-  float meanR, meanG, meanB;
-  float stdR, stdG, stdB;
-  computeMeanStd(R_vals, N, &meanR, &stdR);
-  computeMeanStd(G_vals, N, &meanG, &stdG);
-  computeMeanStd(B_vals, N, &meanB, &stdB);
+  int meanR = (int)(sumR / COLOR_SAMPLES);
+  int meanG = (int)(sumG / COLOR_SAMPLES);
+  int meanB = (int)(sumB / COLOR_SAMPLES);
 
-  Serial.println(F("=== Sensor Warna ==="));
-  Serial.print(F("Mean R: ")); Serial.println(meanR);
-  Serial.print(F("Mean G: ")); Serial.println(meanG);
-  Serial.print(F("Mean B: ")); Serial.println(meanB);
-
-  String klasifikasi = classifySoil((int)meanR, (int)meanG, (int)meanB);
-  Serial.print(F("Klasifikasi Warna: "));
-  Serial.println(klasifikasi);
+  SoilClass cls = classifySoil(meanR, meanG, meanB);
+  char label[28];
+  copySoilLabel(cls, label, sizeof(label));
 
   int sensorValue = analogRead(SOIL_PIN);
-  const int dryValue = 800;  // TODO: calibrate against your soil/sensor
-  const int wetValue = 300;  // TODO: calibrate against your soil/sensor
-  int moisturePercent = map(sensorValue, dryValue, wetValue, 0, 100);
-  moisturePercent = constrain(moisturePercent, 0, 100);
+  const int dryValue = 800;
+  const int wetValue = 300;
+  int moisturePercent = constrain(map(sensorValue, dryValue, wetValue, 0, 100), 0, 100);
 
-  Serial.print(F("Soil Moisture: "));
-  Serial.print(moisturePercent);
-  Serial.println(F("%"));
-  Serial.println(F("-----------------------------"));
+  Serial.print(F("RGB:")); Serial.print(meanR); Serial.print(',');
+  Serial.print(meanG); Serial.print(','); Serial.print(meanB);
+  Serial.print(F(" M:")); Serial.print(moisturePercent);
+  Serial.print(F("% ")); Serial.println(label);
 
-  // ---- Local backup log ----
-  logToSD(meanR, meanG, meanB, klasifikasi, moisturePercent);
+  logToSD(meanR, meanG, meanB, label, moisturePercent);
 
-  // ---- Push to Blynk dashboard ----
   if (Blynk.connected()) {
-    Blynk.virtualWrite(V0, moisturePercent);   // Gauge/label: moisture %
-    Blynk.virtualWrite(V1, klasifikasi);        // Label: fertility class
-    Blynk.virtualWrite(V2, (int)meanR);         // R
-    Blynk.virtualWrite(V3, (int)meanG);         // G
-    Blynk.virtualWrite(V4, (int)meanB);         // B
+    Blynk.virtualWrite(V0, moisturePercent);
+    Blynk.virtualWrite(V1, label);
+    Blynk.virtualWrite(V2, meanR);
+    Blynk.virtualWrite(V3, meanG);
+    Blynk.virtualWrite(V4, meanB);
   }
 
-  // ---- SMS alert on unfavorable/invalid condition ----
-  maybeSendAlert(klasifikasi, moisturePercent);
+  maybeSendAlert(cls, label, moisturePercent);
 }
 
 // =====================================================================
-// ==============================  SETUP  ===============================
+// ==============================  SETUP  ==============================
 // =====================================================================
 void setup() {
   Serial.begin(9600);
   delay(500);
-  Serial.println(F("=== Mulai Sistem Monitoring Kondisi Sawah ==="));
+  Serial.println(F("Paddy Monitor boot"));
 
   setupTCS3200();
 
-  // ---- SD card ----
-  if (!SD.begin(SD_CS_PIN)) {
-    Serial.println(F("Gagal inisialisasi SD card! Melanjutkan tanpa logging lokal."));
-    sdReady = false;
-  } else {
-    Serial.println(F("SD card siap."));
-    sdReady = true;
-  }
+  sdReady = SD.begin(SD_CS_PIN);
+  Serial.println(sdReady ? F("SD OK") : F("SD skip"));
 
-  // ---- SIM7000E modem ----
   SerialSIM7000.begin(9600);
   powerOnModem();
-
-  Serial.println(F("Inisialisasi modem SIM7000E..."));
   modem.restart();
+  modem.waitForNetwork(60000L);
+  modem.gprsConnect(APN, GPRS_USER, GPRS_PASS);
 
-  Serial.print(F("Menghubungkan ke jaringan..."));
-  if (!modem.waitForNetwork(60000L)) {
-    Serial.println(F(" gagal. Cek SIM card / sinyal."));
-  } else {
-    Serial.println(F(" terhubung."));
-  }
-
-  Serial.print(F("Menghubungkan GPRS/LTE APN: ")); Serial.println(apn);
-  modem.gprsConnect(apn, gprsUser, gprsPass);
-
-  // ---- Blynk over GSM/LTE ----
-  Blynk.begin(BLYNK_AUTH_TOKEN, modem, apn, gprsUser, gprsPass);
-
-  // ---- Periodic sensor read + report (every 30s) ----
-  timer.setInterval(30000L, sensorReportCycle);
+  Blynk.begin(BLYNK_AUTH_TOKEN, modem, APN, GPRS_USER, GPRS_PASS);
+  lastReportMs = millis();
 }
 
 // =====================================================================
-// ===============================  LOOP  ================================
+// ===============================  LOOP  ==============================
 // =====================================================================
 void loop() {
   Blynk.run();
-  timer.run();
+  unsigned long now = millis();
+  if (now - lastReportMs >= REPORT_INTERVAL_MS) {
+    lastReportMs = now;
+    sensorReportCycle();
+  }
 }
